@@ -9,10 +9,18 @@ from src.ocv import build_ocv
 PARAM_FILE = Path(__file__).resolve().parents[1] / "params_25degC.csv"
 
 
+def load_params():
+    """R0 per SoC level; one median RC set, because single levels are noisy."""
+    par = pd.read_csv(PARAM_FILE)
+    for col in ["r1", "tau1", "r2", "tau2"]:
+        par[col] = par[col].median()
+    return par
+
+
 def simulate_ecm(t, i, soc_start=1.0):
     """2-RC model: current in, SoC and terminal voltage out."""
     soc_grid, ocv_grid, _, _, capacity, _ = build_ocv()
-    par = pd.read_csv(PARAM_FILE)
+    par = load_params()
 
     soc = soc_start - discharged_ah(t, i) / capacity
     ocv = np.interp(soc, soc_grid, ocv_grid)

@@ -99,9 +99,13 @@ if __name__ == "__main__":
 
     fig, axes = plt.subplots(1, 2, figsize=(11, 4))
     for name in ["r0", "r1", "r2"]:
-        axes[0].plot(params["soc"], params[name] * 1000, "o-", label=name.upper())
-    axes[1].semilogy(params["soc"], params["tau1"], "o-", label="tau1 = R1 C1")
-    axes[1].semilogy(params["soc"], params["tau2"], "o-", label="tau2 = R2 C2")
+        line, = axes[0].plot(params["soc"], params[name] * 1000, "o-", label=name.upper())
+        if name != "r0":
+            axes[0].axhline(params[name].median() * 1000, color=line.get_color(), ls="--", lw=1)
+    for name in ["tau1", "tau2"]:
+        line, = axes[1].semilogy(params["soc"], params[name], "o-", label=name)
+        axes[1].axhline(params[name].median(), color=line.get_color(), ls="--", lw=1)
+    axes[1].plot([], [], "k--", lw=1, label="median, used in the model")
     axes[0].set(xlabel="SoC [-]", ylabel="Resistance [mOhm]", title="Resistances at 25 °C")
     axes[1].set(xlabel="SoC [-]", ylabel="Time constant [s]", title="Time constants at 25 °C")
     for ax in axes:

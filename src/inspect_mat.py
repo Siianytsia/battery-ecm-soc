@@ -21,17 +21,18 @@ def describe(name, value):
             print(f"  {name:28s} {str(a.shape):12s} {a.dtype}")
 
 
-for path in sorted(Path("data").rglob("*.mat")):
-    print(f"\n{path}  ({path.stat().st_size / 1e6:.1f} MB)")
-    try:
-        contents = loadmat(path, squeeze_me=True, struct_as_record=False)
-        print("  format: loadmat")
-        for key, value in contents.items():
-            if not key.startswith("__"):
-                describe(key, value)
-    except NotImplementedError:
-        print("  format: v7.3 (h5py)")
-        with h5py.File(path) as f:
-            for key in f:
-                if not key.startswith("#"):
-                    describe(key, f[key])
+if __name__ == "__main__":
+    for path in sorted(Path("data").rglob("*.mat")):
+        print(f"\n{path}  ({path.stat().st_size / 1e6:.1f} MB)")
+        try:
+            contents = loadmat(path, squeeze_me=True, struct_as_record=False)
+            print("  format: loadmat")
+            for key, value in contents.items():
+                if not key.startswith("__"):
+                    describe(key, value)
+        except NotImplementedError:
+            print("  format: v7.3 (h5py)")
+            with h5py.File(path) as f:
+                for key in f:
+                    if not key.startswith("#"):
+                        describe(key, f[key])

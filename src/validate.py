@@ -1,3 +1,4 @@
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -14,7 +15,7 @@ def rmse(x):
 
 
 if __name__ == "__main__":
-    for name in ["UDDS", "US06"]:
+    for name in sys.argv[1:] or ["UDDS", "US06"]:
         df = load_test(name)
         t, i, v = df["t"].to_numpy(), df["i"].to_numpy(), df["v"].to_numpy()
         soc, v_model = simulate_ecm(t, i)
@@ -30,7 +31,7 @@ if __name__ == "__main__":
         fig, (ax1, ax2) = plt.subplots(2, 1, sharex=True, figsize=(9, 6))
         ax1.plot(t / 60, v, lw=0.8, label="measured")
         ax1.plot(t / 60, v_model, lw=0.8, label="2-RC model")
-        ax1.set(ylabel="Voltage [V]", title=f"{name} at 25 °C (not used for fitting)")
+        ax1.set(ylabel="Voltage [V]", title=f"{name} at 25 °C")
         ax1.legend()
         ax2.plot(t / 60, error, lw=0.8, label="model - measured")
         ax2.axhline(0, color="k", lw=0.5)

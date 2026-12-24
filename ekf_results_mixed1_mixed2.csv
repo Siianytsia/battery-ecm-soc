@@ -1,0 +1,13 @@
+cycle,test,ekf_rmse,ekf_end,count_rmse,count_end,ekf_settle_min
+Mixed1,correct start,0.982,-1.648,0.0,0.0,0.0
+Mixed1,+50 mA sensor bias,1.64,-2.854,0.857,-1.484,44.078
+Mixed1,-50 mA sensor bias,0.384,-0.17,0.857,1.484,0.0
+Mixed1,+200 mA sensor bias,3.062,-4.64,3.427,-5.936,47.548
+Mixed1,start 50 % too low,1.996,-1.942,50.0,-50.0,1.28
+Mixed1,start 30 % too low,2.406,-3.059,30.0,-30.0,17.546
+Mixed2,correct start,0.926,-0.99,0.0,0.0,0.0
+Mixed2,+50 mA sensor bias,1.504,-2.232,0.962,-1.665,0.0
+Mixed2,-50 mA sensor bias,0.524,0.122,0.962,1.665,0.0
+Mixed2,+200 mA sensor bias,2.866,-3.533,3.846,-6.661,50.722
+Mixed2,start 50 % too low,1.561,-0.78,50.0,-50.0,0.82
+Mixed2,start 30 % too low,1.356,1.036,30.0,-30.0,0.178
