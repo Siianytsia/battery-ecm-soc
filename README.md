@@ -92,8 +92,3 @@ Files needed: `HPPC`, `C20DisCh`, `UDDS`, `US06`, `Mixed1` and `Mixed2`, all at 
 ## Data
 
 Kollmeyer, P., Skells, M. (2023). *Samsung INR21700 30T 3Ah Li-ion Battery Data*. Mendeley Data, V2. [doi:10.17632/9xyvy2njj3.2](https://doi.org/10.17632/9xyvy2njj3.2). Licence: CC BY 4.0. The raw data is not included in this repository.
-
-## Next steps
-
-- Temperature-dependent parameters
-- Pack-level model with cell-to-cell variation
