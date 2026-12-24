@@ -1,4 +1,3 @@
-"""Load 25 degC test files of the Samsung 30T dataset into tidy DataFrames."""
 from pathlib import Path
 
 import numpy as np
@@ -10,11 +9,6 @@ DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
 
 def load_test(name, temp="25degC"):
-    """Return one test as a DataFrame, e.g. load_test("C20DisCh").
-
-    Columns: t [s], v [V], i [A, discharge positive], ah_raw [Ah], temp [degC].
-    The raw files use discharge NEGATIVE, so the current is flipped here, once.
-    """
     matches = sorted(DATA_DIR.rglob(f"*_{name}_{temp}_*.mat"))
     if len(matches) != 1:
         raise FileNotFoundError(f"expected 1 file for {name}, found {len(matches)}")
@@ -29,7 +23,6 @@ def load_test(name, temp="25degC"):
 
 
 def discharged_ah(t, i):
-    """Charge removed since the first sample [Ah], using the real time steps."""
     return cumulative_trapezoid(i, t, initial=0.0) / 3600.0
 
 
